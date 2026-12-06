@@ -18,6 +18,13 @@ Everything else starts on a free plan, and your first build is treated as a pers
 
 ## How to start
 
+1. Open your AI tool.
+2. Paste this message:
+
+   > Get the Website Foundation Kit from https://github.com/asmr-automations/website-foundation-kit, save it in a new folder on my computer, then read STEPS.md and guide me through it, one step at a time.
+
+### If that doesn't work
+
 1. Download this kit. On GitHub, choose Code, then Download ZIP, and unzip it.
 2. Open the unzipped folder in your AI tool.
 3. Paste this message:
@@ -26,7 +33,7 @@ Everything else starts on a free plan, and your first build is treated as a pers
 
 The assistant will begin with: "I'm going to help you set up the foundation and framework for your website in a few simple steps. We'll do one step at a time, and I'll tell you briefly why each one matters."
 
-If you close the chat partway through, open the kit again and paste the same message. The assistant works out what is already done and carries on from there.
+If you close the chat partway through, open the kit folder again and paste the same message. The assistant works out what is already done and carries on from there.
 
 ## What's in this folder
 

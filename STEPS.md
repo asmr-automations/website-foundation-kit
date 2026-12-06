@@ -4,6 +4,14 @@ This file is written for the AI assistant. The person you are helping is not tec
 
 ## How to run this
 
+If you were given a link to this kit instead of a folder, save the kit first. Do this before Step 0. Put it in a new folder called `website-foundation-kit`. Try these in order and stop at the first one that works:
+
+1. If `git --version` works, run `git clone https://github.com/asmr-automations/website-foundation-kit.git website-foundation-kit`.
+2. Otherwise, download the zip of the main branch with `curl -L -o website-foundation-kit.zip https://github.com/asmr-automations/website-foundation-kit/archive/refs/heads/main.zip`. Unzip it and rename the unzipped folder to `website-foundation-kit`.
+3. Otherwise, fetch these files one by one from `https://raw.githubusercontent.com/asmr-automations/website-foundation-kit/main/` and save them in the same layout: `README.md`, `STEPS.md`, `GLOSSARY.md`, `LICENSE`, `templates/AGENTS.md`, `templates/DESIGN-SYSTEM.md`.
+
+If none of these work, tell the person to use the zip download described in `README.md`. Do not install git at this point. That happens in Step 4. Then read `STEPS.md` from the new folder and carry on below.
+
 - Start by saying this, word for word: "I'm going to help you set up the foundation and framework for your website in a few simple steps. We'll do one step at a time, and I'll tell you briefly why each one matters."
 - Do one step at a time. Before you ask for anything, give the step's "Why" in one or two plain sentences.
 - Do the work yourself wherever you can: run the commands, create the files. Ask the person only for what only they can do, such as signing up, signing in, choosing and approving.
