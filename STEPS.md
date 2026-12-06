@@ -4,7 +4,7 @@ This file is written for the AI assistant. The person you are helping is not tec
 
 ## How to run this
 
-If you were given a link to this kit instead of a folder, save the kit first. Do this before Step 0. Put it in a new folder called `website-foundation-kit`. Try these in order and stop at the first one that works:
+If you were given a link to this kit instead of a folder, save the kit first. Do this before Step 0. Put it in a new folder called `website-foundation-kit`, inside the folder you are working in. If that folder is already there, use it and do not download the kit again. Try these in order and stop at the first one that works:
 
 1. If `git --version` works, run `git clone https://github.com/asmr-automations/website-foundation-kit.git website-foundation-kit`.
 2. Otherwise, download the zip of the main branch with `curl -L -o website-foundation-kit.zip https://github.com/asmr-automations/website-foundation-kit/archive/refs/heads/main.zip`. Unzip it and rename the unzipped folder to `website-foundation-kit`.
@@ -71,8 +71,10 @@ Give the same link when the person wants help with something bigger than this ki
 **Why:** The assistant needs to create files and run commands on the person's computer so it can do the setup for them.
 
 **Do:**
-- Ask where they keep their projects. If they have no preference, suggest a folder called `Websites` in their home folder.
-- Create that folder if it does not exist, and create a file called `hello.txt` inside it.
+- Use the folder that holds this kit as the projects folder. The website will be created there, next to the kit and never inside it.
+- If you cannot create files there, ask where they keep their projects. If they have no preference, suggest a folder called `Websites` in their home folder, and create it.
+- Tell the person in one sentence where the projects folder is, and that the kit and the website will sit side by side in it.
+- Create a file called `hello.txt` in the projects folder.
 - Run one harmless command, such as `echo hello`.
 - If you cannot do both, stop here and say: "This tool can't create files or run commands on your computer, so I can't do the setup from here. You need an AI coding tool, which usually comes with a paid AI plan. Open this kit in one of those and start again." Do not continue to Step 3.
 
@@ -289,6 +291,7 @@ Give the same link when the person wants help with something bigger than this ki
 - Tell them how to ask for changes: in plain words. `GLOSSARY.md` has the terms that make feedback precise, like padding, hero and font size.
 - Tell them how changes go live: every change goes to the preview first, and nothing reaches the live site until they say "publish".
 - Tell them where everything lives: the site folder on their computer, the master copy on GitHub, and hosting, domain and analytics in Vercel.
+- Tell them to open the site folder in their AI tool from now on, not the projects folder. Give them its full location. Tell them to keep the kit folder.
 - List anything they skipped and how to come back to it.
 - Tell them they can ask for anything beyond this foundation. For bigger pieces, point them to "Getting help".
 - Mark setup complete in `SETUP-PROGRESS.md`.
