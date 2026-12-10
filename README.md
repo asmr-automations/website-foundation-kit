@@ -5,7 +5,7 @@ A free, step-by-step setup guide for people who want to build their own website 
 You open this kit in an AI coding tool. The assistant sets things up with you one step at a time, and tells you in a sentence or two why each step matters. At the end you have:
 
 - a live website that you own
-- a private preview where every change is tried before it goes live
+- a way to see every change on your own computer first, and a private preview online, so nothing goes live until you say so
 - a project organized behind the scenes, so you can keep building by describing what you want in plain words
 
 ## What you need
