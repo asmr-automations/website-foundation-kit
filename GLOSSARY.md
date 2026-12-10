@@ -70,44 +70,54 @@ Example: "In mobile view, stack the three cards on top of each other."
 
 ## Words for saving and publishing changes
 
+These are in the order you will meet them during setup.
+
+### Repo
+Short for repository. A cloud copy of the folder you are working in on your computer. It is kept on GitHub.
+Example: "Is the latest version in the repo?"
+
+### Commit
+Saving the latest changes you just made to the copy on your computer. Each save is kept, so you can go back to an earlier one.
+Example: "Commit that before we try the next idea."
+
+### Push
+Updating the cloud folder with the changes you saved on your computer.
+Example: "Push it so I can see it in the preview."
+
+### Branch
+A second version of your site kept in the same folder, like a draft kept next to the final copy of a document. Your site has two: main is the final copy, and staging is the draft.
+Example: "Which branch are we on?"
+
+### Staging
+The draft version of your site. Every change is made here first.
+Example: "Is that saved on staging?"
+
+### Host
+The service that keeps your site on the internet. It reads from your cloud folder. Yours is Vercel.
+Example: "Is the host showing the latest version?"
+
+### Local preview (dev server)
+Your site opened from your own computer. Only you can see it, and it updates as changes are made. Its address starts with "localhost". Your assistant starts it for you.
+Example: "Start the local preview so I can watch the changes."
+
 ### Preview
-A private draft of your site at its own web address. You can see it. The public can't.
-Example: "Show me that change in the preview."
+The draft version of your site on the internet, at a private address. You can see it. The public can't. Use it to check the site on your phone or to show a draft to someone.
+Example: "Give me the preview address so I can look on my phone."
 
 ### Live site
 The real site that everyone sees.
 Example: "Is that on the live site yet?"
 
 ### Publish
-Move what is in the preview onto the live site. Nothing goes live until you say this word.
+Replacing the live site with the draft. Nothing goes live until you say this word.
 Example: "That looks good. Publish."
 
-### Repo
-Short for repository. The master copy of your site and its full history, kept on GitHub.
-Example: "Is the latest version in the repo?"
-
-### Branch
-A separate copy of your site inside the repo, so changes can be tried without touching the live one. Your site has two: main and staging.
-Example: "Which branch are we on?"
-
-### Staging
-The branch where every change is made first. The preview shows what is on staging.
-Example: "Put that on staging so I can look at it."
-
-### Commit
-Save a snapshot of your changes, with a short note about what changed. You can go back to any snapshot later.
-Example: "Commit that before we try the next idea."
-
-### Push
-Send your saved snapshots from your computer to GitHub.
-Example: "Push it so I can see it in the preview."
-
 ### Pull
-Bring the latest changes from GitHub down to your computer. You need it when changes were made somewhere else.
+Updating the folder on your computer with changes from the cloud folder. It is the opposite of push. You need it when changes were made somewhere else.
 Example: "Pull the latest version before we start."
 
 ### Merge
-Combine the changes from one branch into another. Merging staging into main is what happens when you say "publish".
+Copying the changes from one version of your site into the other. Merging staging into main is what happens when you say "publish".
 Example: "Merge staging into main."
 
 ## Words for search

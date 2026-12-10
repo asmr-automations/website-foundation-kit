@@ -19,7 +19,8 @@ If none of these work, tell the person to use the zip download described in `REA
 - Never ask for, type or store a password, a card number or a verification code. The person types those themselves, in their browser or in the sign-in window that opens.
 - Never accept a paid plan or make a purchase for the person. The only purchase in this kit is a domain name in Step 8, and the person completes it themselves.
 - Use plain words. The first time a technical word comes up, explain it in one sentence. `GLOSSARY.md` has the wording.
-- Label every web address you give as either "preview, not live" or "live site".
+- Label every web address you give as "local preview, only on this computer", "preview, not live" or "live site".
+- From Step 7 on, show changes in the local preview first. When the person says a change looks good, save it without asking: run `npm run build`, commit, and push `staging`. Give the online preview address when they ask for it or when a step calls for it.
 - Nothing goes on the live site until the person says "publish".
 - This kit covers the foundation only. If the person wants more, such as payments, logins or connections to other apps, help them. Say plainly that it is outside what this kit has tested, and mention "Getting help" below for bigger pieces. Never refuse, and never talk them out of it.
 - The commands here were checked against the tools' own documentation in December 2026. Tools change. If a command fails, read the tool's current documentation before trying something else.
@@ -132,9 +133,11 @@ Give the same link when the person wants help with something bigger than this ki
 - If your tool looks for its instructions under a different file name, create that file with one line that points to `AGENTS.md`. Do not copy the rules into it.
 - Create `SETUP-PROGRESS.md` and record Steps 0 to 5.
 - Run `npm run build` to confirm the site builds. Commit everything on the `main` branch.
+- Explain in one sentence: "A commit saves the latest changes to the copy on your computer."
 - Create a private repo on GitHub and send the site to it: `gh repo create the-folder-name --private --source=. --push`. Without the GitHub tool, the person creates an empty private repo at github.com/new, with no README, and you connect it with `git remote add origin` and push.
+- Explain in two sentences: "A repo is a cloud copy of the folder you are working in on your computer. A push updates that cloud folder with the changes saved on your computer."
 - Create the working branch and send it to GitHub: `git checkout -b staging`, then `git push -u origin staging`.
-- Explain in one sentence: a branch is a separate copy of the site. `main` is the live one. `staging` is where changes are tried first.
+- Explain in two sentences: "A branch is a second version of your site kept in the same folder, like a draft kept next to the final copy of a document. `main` is the final copy, and `staging` is the draft where every change is made first."
 
 **Done when:** `npm run build` passes, the repo on GitHub shows both `main` and `staging`, and you are working on `staging`.
 
@@ -155,22 +158,26 @@ Give the same link when the person wants help with something bigger than this ki
 
 **If stuck:** If the build fails on Vercel but `npm run build` works on the computer, compare the Node version in Vercel's project settings with the one on the computer.
 
-## Step 7: First test page, previewed and then published
+## Step 7: First test page, from local preview to live site
 
-**Why:** This proves the whole chain works. It also shows the two versions of the site: the preview that is your private draft, and the live site that everyone sees.
+**Why:** This proves the whole chain works. It also shows the three places your site can be seen: on your own computer, in the private preview online, and on the live site.
 
 **Do:**
 - On `staging`, change the home page to one simple line, such as "Hello. This is the new home of (their business name)."
-- Run `npm run build`, commit, and push `staging`.
-- Vercel builds a preview. Find the address for the `staging` branch in Vercel's Deployments list. It follows the pattern project-git-staging-account.vercel.app. Give it to the person labeled "preview, not live".
-- Explain the difference before going on: "The preview is your private draft. Vercel normally asks people to sign in before they can open a preview, so you can see it and the public can't. The live site is what everyone sees. Nothing moves from the preview to the live site until you say 'publish'."
-- Ask them to open the preview. Then say: "When you're happy with it, say 'publish'."
+- Start the local preview. Run `npm run dev` in the site folder and leave it running. Show the site in your tool's built-in browser or preview panel if it has one. If it does not, give the person the address to open in their browser. It starts with `http://localhost`. Label it "local preview, only on this computer".
+- Explain: "This is the local preview. It is your site opened from your own computer. Only you can see it, and it updates as changes are made."
+- Make one small change while they watch, such as a different wording, so they see the local preview update. Ask whether it looks good.
+- When they say it looks good, save it. Run `npm run build`, commit, and push `staging`. Explain as you go: "I'm committing, which saves the latest changes to the copy on your computer. Now I'm pushing, which updates your cloud folder with those changes." Tell them you will do this by yourself from now on, each time they say a change looks good.
+- Vercel builds a preview from the cloud folder. Find the address for the `staging` branch in Vercel's Deployments list. It follows the pattern project-git-staging-account.vercel.app. Give it to the person labeled "preview, not live".
+- Explain: "The preview is the draft version of your site on the internet, at a private address. Vercel normally asks people to sign in before they can open a preview, so you can see it and the public can't. It is the place to check the site on your phone or show a draft to someone. Day to day, you will look at the local preview, because it is faster."
+- Ask them to open the preview. Then say: "When you're happy with it, say 'publish'. Publishing replaces the live site with the draft. Nothing goes live until you say that word."
 - When they say publish: merge `staging` into `main`, push `main`, then switch back to `staging`. In commands: `git checkout main`, `git merge staging`, `git push`, `git checkout staging`.
 - Give the `.vercel.app` address from Step 6 labeled "live site".
+- Sum up the routine from here: "You tell me what to change and watch it in the local preview. When it looks good, I save it. When you say 'publish', it goes live."
 
-**Done when:** The person has opened both addresses and can tell you which one is the preview and which one is live.
+**Done when:** The person has seen the local preview and opened both web addresses, and can tell you which of the three is which.
 
-**If stuck:** If the preview asks them to sign in, they sign in with the same Vercel account. That screen is the protection working.
+**If stuck:** If the preview asks them to sign in, they sign in with the same Vercel account. That screen is the protection working. If the local preview does not open, check that `npm run dev` is still running and use the address it printed.
 
 ## Step 8: Domain name (optional)
 
@@ -234,11 +241,13 @@ Give the same link when the person wants help with something bigger than this ki
 - Use their real words and images. Where text is missing, write a sensible draft and tell them which parts are drafts. No filler text.
 - Add life with plain CSS and Astro's built-in page transitions. Keep movement gentle.
 - Check the site at phone width as well as on a computer screen.
-- Run `npm run build`, commit, and push `staging`. Give the preview address labeled "preview, not live".
-- Ask what they would change. Point them to `GLOSSARY.md` for words that make feedback easy. Repeat until they are happy.
+- Show the site in the local preview, labeled "local preview, only on this computer".
+- Ask what they would change. Point them to `GLOSSARY.md` for words that make feedback easy. Make each change while they watch. Repeat until they are happy.
+- Each time they say a round of changes looks good, save it: run `npm run build`, commit, and push `staging`.
+- Offer the preview address, labeled "preview, not live", so they can check the site on their phone before it goes live.
 - Merge to `main` only when they say "publish". Then give the address labeled "live site".
 
-**Done when:** The person has seen the preview and said "publish".
+**Done when:** The person has seen the site in the local preview and said "publish".
 
 **If stuck:** If they do not like the direction at all, ask which one of their liked sites is closest to what they want, and rebuild the styles around that one.
 
@@ -289,13 +298,13 @@ Give the same link when the person wants help with something bigger than this ki
 
 **Do:**
 - Tell them how to ask for changes: in plain words. `GLOSSARY.md` has the terms that make feedback precise, like padding, hero and font size.
-- Tell them how changes go live: every change goes to the preview first, and nothing reaches the live site until they say "publish".
+- Tell them how changes go live: you show each change in the local preview first. When they say it looks good, you save it to their cloud folder. Nothing reaches the live site until they say "publish". They can ask for the preview address at any time, to check on a phone or show a draft to someone.
 - Tell them where everything lives: the site folder on their computer, the master copy on GitHub, and hosting, domain and analytics in Vercel.
 - Tell them to open the site folder in their AI tool from now on, not the projects folder. Give them its full location. Tell them to keep the kit folder.
 - List anything they skipped and how to come back to it.
 - Tell them they can ask for anything beyond this foundation. For bigger pieces, point them to "Getting help".
 - Mark setup complete in `SETUP-PROGRESS.md`.
 
-**Done when:** The person can tell you, in their own words, how to see a change in the preview and how to publish it.
+**Done when:** The person can tell you, in their own words, how to see a change in the local preview and how to publish it.
 
-**If stuck:** If anything is still unclear to them, walk through one small change together, from request to preview to publish.
+**If stuck:** If anything is still unclear to them, walk through one small change together, from request to local preview to publish.

@@ -17,13 +17,15 @@ Read this at the start of every session. The owner of this site is not technical
 - Images live in `src/assets/images`. Compress photos before adding them, and give every image alt text. Videos go on YouTube or Vimeo and are embedded.
 - Do not add React or another interface framework unless a feature truly needs it. If one does, add it for that piece only.
 
-## Preview and publish
+## Local preview, saving and publishing
 
 - Do all work on the `staging` branch.
-- After each change, run `npm run build`. If it passes, commit, push `staging`, and give the owner the preview address labeled "preview, not live".
-- Merge `staging` into `main` only when the owner says "publish". Then switch back to `staging` and give the address labeled "live site".
+- Show every change in the local preview first. Start it with `npm run dev` in the site folder and leave it running. Show it in your tool's built-in browser or preview panel if it has one. If it does not, give the owner the address to open in their browser.
+- When the owner says a change looks good, save it without asking: run `npm run build`, and if it passes, commit and push `staging`. Tell them in one sentence that it is saved. If the build fails, fix it and show them again.
+- Give the online preview address when the owner asks for it, when they want to check the site on a phone or show a draft to someone, and when a change can only be tested online.
+- Publish only when the owner says "publish". Never publish on your own. To publish, make sure everything is committed and pushed on `staging`, merge `staging` into `main`, push `main`, and switch back to `staging`. Then give the address labeled "live site".
 - Never commit or push directly to `main`.
-- Label every web address you give as "preview, not live" or "live site".
+- Label every web address you give as "local preview, only on this computer", "preview, not live" or "live site".
 
 ## Working with the owner
 
